@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Parques | Prototipo App Móvil HCI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- BARRA SUPERIOR DE EVALUACIÓN PARA PC (PERMITIR REVISAR LAS 3 PANTALLAS EN SIMULTÁNEO O EN MODO MÓVIL) -->
+  <div class="showcase-toolbar">
+    <div class="toolbar-info">
+      <strong>🌳 Conecta Parques — Prototipo Móvil HCI</strong>
+      <span>Paleta: 60% Blanco • 30% Verde Bosque • 10% Naranja | Datos demostrativos</span>
+    </div>
+    <div class="toolbar-controls">
+      <button type="button" id="btnViewSingle" class="tb-btn active">📱 Vista App (1 pantalla)</button>
+      <button type="button" id="btnViewAll" class="tb-btn">📲 Ver las 3 pantallas juntas (Captura)</button>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE TELÉFONOS MÓVILES -->
+  <div id="phonesStage" class="phones-stage single-mode">
+
+    <!-- =====================================================================
+         TELÉFONO 1: PANTALLA 1 — TRABAJADORES CON TIEMPO LIBRE LIMITADO
+         ===================================================================== -->
+    <div class="phone-mockup active-phone" id="phone1">
+      <!-- Barra de estado móvil -->
+      <div class="phone-status-bar">
+        <span>9:41</span>
+        <div class="phone-notch"></div>
+        <span>📶 🔋</span>
+      </div>
+
+      <!-- Header móvil con bloque verde bosque -->
+      <header class="mobile-hero-header">
+        <div class="mobile-top-nav">
+          <div class="mobile-brand">
+            <span class="logo-circle">🌳</span>
+            <div>
+              <h1>Conecta Parques</h1>
+              <span class="demo-pill">Demo Municipal</span>
+            </div>
+          </div>
+          <button type="button" class="mobile-menu-btn" data-open-menu="1" aria-label="Abrir menú de perfiles">
+            ☰
+          </button>
+        </div>
+        <div class="hero-title-area">
+          <h2>Encuentra una cancha hoy</h2>
+          <p>Reserva rápida cerca de tu ubicación</p>
+        </div>
+      </header>
+
+      <!-- Menú desplegable dentro del teléfono -->
+      <div class="mobile-drawer hidden" id="drawer1">
+        <div class="drawer-top">
+          <strong>Cambiar perfil de usuario</strong>
+          <button type="button" class="close-drawer-btn" data-close-menu="1">✕</button>
+        </div>
+        <button type="button" class="drawer-profile-btn current" data-target-phone="phone1">
+          <span>Pantalla 1</span> Trabajadores con tiempo limitado
+        </button>
+        <button type="button" class="drawer-profile-btn" data-target-phone="phone2">
+          <span>Pantalla 2</span> Organizadores familiares / grupales
+        </button>
+        <button type="button" class="drawer-profile-btn" data-target-phone="phone3">
+          <span>Pantalla 3</span> Vecinos baja familiaridad digital
+        </button>
+        <button type="button" class="drawer-hci-btn">ℹ️ Principios HCI aplicados</button>
+      </div>
+
+      <!-- Toast interno -->
+      <div class="mobile-toast hidden" id="toast1" role="status"></div>
+
+      <!-- Cuerpo desplazable del teléfono 1 -->
+      <div class="phone-body" id="body1">
+        <!-- VISTA INICIO (PANTALLA 1) -->
+        <div class="tab-view active" data-tab-content="inicio">
+          <!-- 4 botones en 2 filas y 2 columnas -->
+          <div class="grid-2x2">
+            <button type="button" id="btnZone" class="tile-btn">
+              <span class="t-ico">📍</span>
+              <span id="zoneLabel">Mi zona</span>
+            </button>
+            <button type="button" id="btnTime" class="tile-btn">
+              <span class="t-ico">🕒</span>
+              <span id="timeLabel">Hoy 18-20 h</span>
+            </button>
+            <button type="button" id="btnSport" class="tile-btn">
+              <span class="t-ico">⚽</span>
+              <span id="sportLabel">Fútbol</span>
+            </button>
+            <button type="button" id="btnSearchS1" class="tile-btn tile-orange">
+              <span class="t-ico">🔍</span>
+              <span>Buscar</span>
+            </button>
+          </div>
+
+          <!-- Búsqueda reciente -->
+          <div class="recent-row">
+            <span>Reciente:</span>
+            <button type="button" id="btnRecentSearch" class="recent-chip">↺ Fútbol cerca</button>
+          </div>
+
+          <!-- Tarjeta de recomendación de IA -->
+          <article id="aiCardS1" class="m-card m-card-ai">
+            <div class="m-card-head">
+              <span class="ai-pill">✨ Recomendación IA (Simulación)</span>
+            </div>
+            <p id="aiTextS1" class="m-text">
+              Recomendamos <strong>Parque Central</strong> porque está a <strong>10 minutos</strong> y tiene disponibilidad hoy.
+            </p>
+            <div id="aiEditPanelS1" class="m-edit-box hidden">
+              <select id="selectZoneS1">
+                <option value="Mi zona">Mi zona (10 min)</option>
+                <option value="Zona Centro">Zona Centro (8 min)</option>
+                <option value="Zona Norte">Zona Norte (20 min)</option>
+              </select>
+              <select id="selectSportS1">
+                <option value="Fútbol">Fútbol</option>
+                <option value="Básquet">Básquet</option>
+                <option value="Tenis">Tenis</option>
+              </select>
+              <button type="button" id="saveCriteriaS1" class="btn-forest btn-xs">Aplicar</button>
+            </div>
+            <div class="m-btn-row">
+              <button type="button" id="btnEditAiS1" class="btn-forest btn-xs">Editar criterios</button>
+              <button type="button" id="btnDismissAiS1" class="btn-outline-forest btn-xs">Descartar</button>
+            </div>
+          </article>
+
+          <!-- Tarjeta Parque Central Cancha 1 -->
+          <article class="m-card">
+            <div class="venue-head">
+              <div>
+                <h3 id="venueTitleS1">Parque Central — Cancha 1</h3>
+                <p class="venue-sub">
+                  📍 <strong id="venueDistS1">10 min</strong> • 💵 <strong>S/ 5</strong> • 🏅 <strong id="venueSportS1">Fútbol</strong>
+                </p>
+              </div>
+              <span class="tag-free">Libre hoy</span>
+            </div>
+
+            <div class="slot-row">
+              <div class="slot-pill active-slot">
+                <strong>19:00</strong>
+                <span>Libre</span>
+              </div>
+              <div class="slot-pill locked-slot" aria-disabled="true" title="Horario ocupado">
+                <strong>20:00</strong>
+                <span>Ocupado</span>
+              </div>
+            </div>
+
+            <button type="button" id="btnReserve19" class="btn-orange btn-block">
+              Reservar 19:00
+            </button>
+          </article>
+
+          <!-- Tarjeta de reserva anterior confirmada -->
+          <article class="m-card m-card-confirmed">
+            <div class="m-card-head">
+              <span class="confirmed-tag">✔ Reserva anterior confirmada</span>
+            </div>
+            <p id="existingBookingText" class="m-text">
+              <strong>Mañana 18:00</strong> — Parque Central, <strong>Cancha 2</strong>
+            </p>
+            <div id="extraBookingsS1"></div>
+            <button type="button" id="btnCancelBooking" class="btn-danger-xs">Cancelar reserva</button>
+          </article>
+        </div>
+
+        <!-- TAB EXPLORAR -->
+        <div class="tab-view" data-tab-content="explorar">
+          <div class="m-card">
+            <h3>🌳 Parque Central</h3>
+            <p class="m-text">A 10 min • Canchas de fútbol (S/ 5), rampas universales, baños y juegos infantiles.</p>
+          </div>
+          <div class="m-card">
+            <h3>🌲 Parque Norte</h3>
+            <p class="m-text">A 25 min • Área de yoga, cancha deportiva (S/ 10/pers.), mayores de 12 años.</p>
+          </div>
+        </div>
+
+        <!-- TAB RESERVAS -->
+        <div class="tab-view" data-tab-content="reservas">
+          <div class="bookings-render-area"></div>
+        </div>
+      </div>
+
+      <!-- Barra de navegación inferior móvil -->
+      <nav class="phone-bottom-nav" data-phone="phone1">
+        <button type="button" class="p-nav-btn active" data-tab="inicio">
+          <span>🏠</span><small>Inicio</small>
+        </button>
+        <button type="button" class="p-nav-btn" data-tab="explorar">
+          <span>🧭</span><small>Explorar</small>
+        </button>
+        <button type="button" class="p-nav-btn" data-tab="reservas">
+          <span>📅</span><small>Reservas</small>
+        </button>
+      </nav>
+      <div class="phone-home-indicator"></div>
+    </div>
+
+    <!-- =====================================================================
+         TELÉFONO 2: PANTALLA 2 — ORGANIZADORES DE SALIDAS FAMILIARES O GRUPALES
+         ===================================================================== -->
+    <div class="phone-mockup" id="phone2">
+      <div class="phone-status-bar">
+        <span>9:41</span>
+        <div class="phone-notch"></div>
+        <span>📶 🔋</span>
+      </div>
+
+      <header class="mobile-hero-header">
+        <div class="mobile-top-nav">
+          <div class="mobile-brand">
+            <span class="logo-circle">🌳</span>
+            <div>
+              <h1>Conecta Parques</h1>
+              <span class="demo-pill">Demo Municipal</span>
+            </div>
+          </div>
+          <button type="button" class="mobile-menu-btn" data-open-menu="2" aria-label="Abrir menú de perfiles">
+            ☰
+          </button>
+        </div>
+        <div class="hero-title-area">
+          <h2>Planifica tu salida grupal</h2>
+          <p>Compara costos, accesibilidad y servicios</p>
+        </div>
+      </header>
+
+      <div class="mobile-drawer hidden" id="drawer2">
+        <div class="drawer-top">
+          <strong>Cambiar perfil de usuario</strong>
+          <button type="button" class="close-drawer-btn" data-close-menu="2">✕</button>
+        </div>
+        <button type="button" class="drawer-profile-btn" data-target-phone="phone1">
+          <span>Pantalla 1</span> Trabajadores con tiempo limitado
+        </button>
+        <button type="button" class="drawer-profile-btn current" data-target-phone="phone2">
+          <span>Pantalla 2</span> Organizadores familiares / grupales
+        </button>
+        <button type="button" class="drawer-profile-btn" data-target-phone="phone3">
+          <span>Pantalla 3</span> Vecinos baja familiaridad digital
+        </button>
+        <button type="button" class="drawer-hci-btn">ℹ️ Principios HCI aplicados</button>
+      </div>
+
+      <div class="mobile-toast hidden" id="toast2" role="status"></div>
+
+      <div class="phone-body" id="body2">
+        <div class="tab-view active" data-tab-content="inicio">
+          <!-- 4 filtros en 2 filas y 2 columnas -->
+          <div class="grid-2x2">
+            <div class="tile-btn tile-static">
+              <span class="t-ico">💰</span>
+              <span id="budgetText">Presupuesto: S/ 20</span>
+            </div>
+            <div class="tile-btn tile-static">
+              <span class="t-ico">👨‍👩‍👧‍👦</span>
+              <span id="peopleText">6 personas</span>
+            </div>
+            <div class="tile-btn tile-static">
+              <span class="t-ico">♿</span>
+              <span id="accessText">Acceso físico: Sí</span>
+            </div>
+            <div class="tile-btn tile-static">
+              <span class="t-ico">🚻</span>
+              <span>Servicios: Baños</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta planificador con IA -->
+          <article class="m-card m-card-ai">
+            <div class="m-card-head">
+              <span class="ai-pill">✨ Planificador IA (Simulación)</span>
+            </div>
+            <p id="aiTextS2" class="m-text">
+              Recomendamos <strong>Parque Central</strong> porque es <strong>apto para todos</strong> (gratis para 6 personas, rampas, baños y juegos).
+            </p>
+            <div id="aiEditPanelS2" class="m-edit-box hidden">
+              <input type="number" id="inputBudgetS2" value="20" min="0" placeholder="Presupuesto S/" />
+              <input type="number" id="inputPeopleS2" value="6" min="1" placeholder="Personas" />
+              <select id="selectAccessS2">
+                <option value="si" selected>Con rampas</option>
+                <option value="no">Sin restricción</option>
+              </select>
+              <button type="button" id="applyCriteriaS2" class="btn-forest btn-xs">Recalcular</button>
+            </div>
+            <div class="m-btn-row">
+              <button type="button" id="btnEditAiS2" class="btn-forest btn-xs">Editar criterios</button>
+              <button type="button" id="btnAlternativesS2" class="btn-outline-forest btn-xs">Ver alternativas</button>
+            </div>
+          </article>
+
+          <!-- Comparar espacios seleccionados (2 columnas con casillas) -->
+          <h3 class="section-mini-title">Comparar espacios seleccionados</h3>
+          <div class="compare-2col">
+            <div class="park-col chosen" id="colParqueCentral">
+              <label class="park-chk">
+                <input type="checkbox" id="chkCentral" checked />
+                <strong>Parque Central</strong>
+              </label>
+              <ul class="mini-specs">
+                <li>⏱️ 10 minutos</li>
+                <li>📏 1 km</li>
+                <li>💵 <strong>Gratis</strong></li>
+                <li>♿ <strong>Tiene rampas</strong></li>
+                <li>🚻 Baños y juegos</li>
+                <li>✅ Todas las edades</li>
+              </ul>
+            </div>
+
+            <div class="park-col" id="colParqueNorte">
+              <label class="park-chk">
+                <input type="checkbox" id="chkNorte" checked />
+                <strong>Parque Norte</strong>
+              </label>
+              <ul class="mini-specs">
+                <li>⏱️ 25 minutos</li>
+                <li>📏 3 km</li>
+                <li>💵 S/ 10 por pers.</li>
+                <li>⚠️ <strong>No tiene rampas</strong></li>
+                <li>⚽ Cancha y baños</li>
+                <li>🔞 Mayores de 12 años</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Datos municipales y botones finales -->
+          <div class="m-card m-card-footer-box">
+            <p class="municipal-note">🏛️ Datos municipales actualizados hoy</p>
+            <button type="button" id="btnChooseCentral" class="btn-forest btn-block">
+              Elegir Parque Central
+            </button>
+            <button type="button" id="btnShareLink" class="btn-orange btn-block" style="margin-top:8px;">
+              🔗 Compartir enlace actualizado
+            </button>
+            <div id="copyFeedback" class="copy-ok-msg hidden">
+              ✔ Enlace actualizado copiado al portapapeles.
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-view" data-tab-content="explorar">
+          <div class="m-card">
+            <h3>🌳 Parque Central</h3>
+            <p class="m-text">Apto para niños y adultos mayores • Rampas • Entrada libre.</p>
+          </div>
+          <div class="m-card">
+            <h3>🌲 Parque Norte</h3>
+            <p class="m-text">Zona deportiva • S/ 10 por persona • Mayores de 12 años.</p>
+          </div>
+        </div>
+
+        <div class="tab-view" data-tab-content="reservas">
+          <div class="bookings-render-area"></div>
+        </div>
+      </div>
+
+      <nav class="phone-bottom-nav" data-phone="phone2">
+        <button type="button" class="p-nav-btn active" data-tab="inicio">
+          <span>🏠</span><small>Inicio</small>
+        </button>
+        <button type="button" class="p-nav-btn" data-tab="explorar">
+          <span>🧭</span><small>Explorar</small>
+        </button>
+        <button type="button" class="p-nav-btn" data-tab="reservas">
+          <span>📅</span><small>Reservas</small>
+        </button>
+      </nav>
+      <div class="phone-home-indicator"></div>
+    </div>
+
+    <!-- =====================================================================
+         TELÉFONO 3: PANTALLA 3 — VECINOS CON BAJA FAMILIARIDAD DIGITAL
+         ===================================================================== -->
+    <div class="phone-mockup" id="phone3">
+      <div class="phone-status-bar">
+        <span>9:41</span>
+        <div class="phone-notch"></div>
+        <span>📶 🔋</span>
+      </div>
+
+      <header class="mobile-hero-header">
+        <div class="mobile-top-nav">
+          <div class="mobile-brand">
+            <span class="logo-circle">🌳</span>
+            <div>
+              <h1>Conecta Parques</h1>
+              <span class="demo-pill">Demo Municipal</span>
+            </div>
+          </div>
+          <button type="button" class="mobile-menu-btn" data-open-menu="3" aria-label="Abrir menú de perfiles">
+            ☰
+          </button>
+        </div>
+        <div class="hero-title-area">
+          <h2>¿Qué quieres hacer hoy?</h2>
+          <p>Elige una actividad</p>
+        </div>
+      </header>
+
+      <div class="mobile-drawer hidden" id="drawer3">
+        <div class="drawer-top">
+          <strong>Cambiar perfil de usuario</strong>
+          <button type="button" class="close-drawer-btn" data-close-menu="3">✕</button>
+        </div>
+        <button type="button" class="drawer-profile-btn" data-target-phone="phone1">
+          <span>Pantalla 1</span> Trabajadores con tiempo limitado
+        </button>
+        <button type="button" class="drawer-profile-btn" data-target-phone="phone2">
+          <span>Pantalla 2</span> Organizadores familiares / grupales
+        </button>
+        <button type="button" class="drawer-profile-btn current" data-target-phone="phone3">
+          <span>Pantalla 3</span> Vecinos baja familiaridad digital
+        </button>
+        <button type="button" class="drawer-hci-btn">ℹ️ Principios HCI aplicados</button>
+      </div>
+
+      <div class="mobile-toast hidden" id="toast3" role="status"></div>
+
+      <div class="phone-body" id="body3">
+        <div class="tab-view active" data-tab-content="inicio">
+          <!-- 3 botones grandes en una misma fila -->
+          <div class="big-3-row">
+            <button type="button" class="big-act-card" data-act="Caminar">
+              <span>🚶</span>
+              <strong>Caminar</strong>
+            </button>
+            <button type="button" class="big-act-card" data-act="Bicicleta">
+              <span>🚲</span>
+              <strong>Bicicleta</strong>
+            </button>
+            <button type="button" class="big-act-card" data-act="Deporte">
+              <span>⚽</span>
+              <strong>Deporte</strong>
+            </button>
+          </div>
+
+          <!-- Tarjeta asistente de IA -->
+          <article class="m-card m-card-ai">
+            <div class="m-card-head">
+              <strong>Dime qué te gustaría hacer</strong>
+              <span class="ai-pill">IA Simulada</span>
+            </div>
+
+            <div id="aiControlsS3">
+              <input
+                type="text"
+                id="voiceTextInput"
+                class="m-large-input"
+                placeholder="Escribe aquí tu actividad..."
+              />
+              <button type="button" id="btnVoiceSpeak" class="btn-forest btn-block" style="margin-top:6px;">
+                🎤 Hablar por voz
+              </button>
+              <p class="edit-note">✏️ Puedes corregir lo que escribiste arriba.</p>
+              <div id="aiResponseS3" class="ai-reply-bubble hidden"></div>
+            </div>
+
+            <button type="button" id="btnToggleAiS3" class="btn-ghost-xs" style="margin-top:6px;">
+              Desactivar la IA
+            </button>
+          </article>
+
+          <!-- Tarjeta Reserva fácil (3 pasos) -->
+          <article class="m-card m-card-wizard">
+            <div class="wizard-top">
+              <strong>Reserva fácil</strong>
+              <span id="stepTextIndicator" class="step-badge">Paso 1 de 3: Elige actividad</span>
+            </div>
+            <div class="m-progress">
+              <div class="m-progress-bar" id="progressFillS3" style="width:33.33%"></div>
+            </div>
+
+            <!-- Paso 1 -->
+            <div id="step1Content">
+              <button type="button" class="choice-row-btn" data-choice="Caminar en Parque Central">
+                <span class="radio-dot"></span>
+                <div>
+                  <strong>Caminar en Parque Central</strong>
+                  <small>Sendero seguro • Gratis</small>
+                </div>
+              </button>
+              <button type="button" class="choice-row-btn" data-choice="Yoga en Parque Norte">
+                <span class="radio-dot"></span>
+                <div>
+                  <strong>Yoga en Parque Norte</strong>
+                  <small>Área verde • Gratis</small>
+                </div>
+              </button>
+              <p class="select-warning">Debes seleccionar una opción para continuar.</p>
+            </div>
+
+            <!-- Paso 2 -->
+            <div id="step2Content" class="hidden">
+              <p class="m-text">Horario para <strong id="selectedActDisplay"></strong>:</p>
+              <button type="button" class="time-row-btn" data-time="Mañana 09:00 a. m.">
+                <span class="radio-dot"></span>
+                <div><strong>Mañana 09:00 a. m.</strong></div>
+              </button>
+              <button type="button" class="time-row-btn" data-time="Tarde 04:00 p. m.">
+                <span class="radio-dot"></span>
+                <div><strong>Tarde 04:00 p. m.</strong></div>
+              </button>
+            </div>
+
+            <!-- Paso 3 -->
+            <div id="step3Content" class="hidden">
+              <div class="confirm-summary-card">
+                <p><strong>Actividad:</strong> <span id="confirmActVal">-</span></p>
+                <p><strong>Horario:</strong> <span id="confirmTimeVal">-</span></p>
+                <p><strong>Costo:</strong> Gratis</p>
+              </div>
+              <div id="finalSuccessS3" class="copy-ok-msg hidden">
+                🎉 ¡Reserva confirmada con éxito!
+              </div>
+            </div>
+
+            <button type="button" id="btnContinueS3" class="btn-orange btn-block" disabled>
+              Continuar
+            </button>
+
+            <div class="m-btn-row" style="margin-top:8px;">
+              <button type="button" id="btnBackS3" class="btn-forest btn-xs" style="flex:1;">← Atrás</button>
+              <button type="button" id="btnHelpS3" class="btn-outline-forest btn-xs" style="flex:1;">❓ Ayuda</button>
+            </div>
+
+            <p class="no-auto-book">🛡️ No se reserva sin tu confirmación</p>
+          </article>
+        </div>
+
+        <div class="tab-view" data-tab-content="explorar">
+          <div class="m-card">
+            <h3>🌳 Parque Central</h3>
+            <p class="m-text">Caminatas guiadas y senderos sin escaleras.</p>
+          </div>
+          <div class="m-card">
+            <h3>🌲 Parque Norte</h3>
+            <p class="m-text">Clases gratuitas de yoga al aire libre.</p>
+          </div>
+        </div>
+
+        <div class="tab-view" data-tab-content="reservas">
+          <div class="bookings-render-area"></div>
+        </div>
+      </div>
+
+      <nav class="phone-bottom-nav" data-phone="phone3">
+        <button type="button" class="p-nav-btn active" data-tab="inicio">
+          <span>🏠</span><small>Inicio</small>
+        </button>
+        <button type="button" class="p-nav-btn" data-tab="explorar">
+          <span>🧭</span><small>Explorar</small>
+        </button>
+        <button type="button" class="p-nav-btn" data-tab="reservas">
+          <span>📅</span><small>Reservas</small>
+        </button>
+      </nav>
+      <div class="phone-home-indicator"></div>
+    </div>
+
+  </div>
+
+  <!-- MODAL DE AYUDA / PRINCIPIOS HCI -->
+  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Ayuda</h3>
+        <button type="button" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalBody" class="modal-content"></div>
+      <button type="button" id="okModalBtn" class="btn-forest btn-block">Entendido</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
